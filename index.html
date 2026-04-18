@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anurag Trivedi — Full Stack Developer</title>
+<meta name="description" content="Full Stack Developer with 3+ years of experience in .NET Core, C#, SQL Server, and Angular. Building scalable ERP & PLM systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --bg2: #ffffff;
+  --bg3: #e8eeff;
+  --card: #ffffff;
+  --text: #1a1a2e;
+  --text2: #4a4a6a;
+  --text3: #8888aa;
+  --accent: #6c63ff;
+  --accent2: #ff6584;
+  --accent3: #43d9ad;
+  --accent4: #ffd166;
+  --accent5: #f77f00;
+  --shadow: rgba(108,99,255,0.15);
+  --blob1: rgba(108,99,255,0.12);
+  --blob2: rgba(255,101,132,0.10);
+  --blob3: rgba(67,217,173,0.10);
+  --border: rgba(108,99,255,0.15);
+  --nav-bg: rgba(240,244,255,0.85);
+  transition: background 0.4s, color 0.4s;
+}
+[data-theme="dark"] {
+  --bg: #0f0f23;
+  --bg2: #1a1a35;
+  --bg3: #151528;
+  --card: #1e1e3a;
+  --text: #e8e8ff;
+  --text2: #a0a0cc;
+  --text3: #6060aa;
+  --shadow: rgba(108,99,255,0.3);
+  --blob1: rgba(108,99,255,0.2);
+  --blob2: rgba(255,101,132,0.15);
+  --blob3: rgba(67,217,173,0.12);
+  --border: rgba(108,99,255,0.25);
+  --nav-bg: rgba(15,15,35,0.9);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:none;
+}
+/* Custom cursor */
+#cursor { position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s;mix-blend-mode:multiply; }
+#cursor-trail { position:fixed;width:30px;height:30px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease;opacity:0.5; }
+[data-theme="dark"] #cursor { mix-blend-mode:normal; }
+
+/* NAV */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:var(--nav-bg);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.3s;
+}
+.nav-logo { font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--accent);cursor:pointer; }
+.nav-logo span { color:var(--accent2); }
+.nav-links { display:flex;gap:0.25rem;align-items:center; }
+.nav-link {
+  font-weight:700;font-size:0.85rem;padding:0.4rem 0.9rem;border-radius:50px;
+  cursor:pointer;color:var(--text2);border:none;background:transparent;
+  transition:all 0.2s;font-family:'Nunito',sans-serif;letter-spacing:0.3px;
+}
+.nav-link:hover,.nav-link.active { background:var(--accent);color:#fff;transform:translateY(-1px); }
+.nav-right { display:flex;gap:0.75rem;align-items:center; }
+.theme-btn {
+  width:40px;height:40px;border-radius:50%;border:2px solid var(--border);
+  background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;transition:all 0.3s;
+}
+.theme-btn:hover { transform:rotate(20deg) scale(1.1); }
+.hamburger { display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px; }
+.hamburger span { display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s; }
+
+/* PAGES */
+#app { padding-top:64px; }
+.page { display:none;opacity:0;transform:translateY(20px);transition:opacity 0.4s,transform 0.4s;min-height:calc(100vh - 64px); }
+.page.active { display:block;opacity:1;transform:translateY(0); }
+
+/* BLOBS */
+.blob-wrap { position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0; }
+.blob { position:absolute;border-radius:50%;filter:blur(60px); }
+.b1 { width:500px;height:500px;background:var(--blob1);top:-100px;right:-100px;animation:float1 8s ease-in-out infinite; }
+.b2 { width:400px;height:400px;background:var(--blob2);bottom:-50px;left:-100px;animation:float2 10s ease-in-out infinite; }
+.b3 { width:300px;height:300px;background:var(--blob3);top:50%;left:50%;transform:translate(-50%,-50%);animation:float3 12s ease-in-out infinite; }
+@keyframes float1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-30px,30px) scale(1.05)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(30px,-20px) scale(1.08)} }
+@keyframes float3 { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.1)} }
+
+/* HOME PAGE */
+.home-hero { position:relative;min-height:calc(100vh - 64px);display:flex;align-items:center;padding:4rem 2rem; }
+.home-content { position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center; }
+.hero-text h1 { font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.1;margin-bottom:0.5rem; }
+.hero-text h1 .wave { display:inline-block;animation:wave 2.5s ease-in-out infinite; }
+@keyframes wave { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(20deg)} 75%{transform:rotate(-10deg)} }
+.gradient-text { background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.hero-role { font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--accent3);margin-bottom:1rem;min-height:2rem; }
+.hero-sub { font-size:1.05rem;color:var(--text2);line-height:1.7;max-width:480px;margin-bottom:2rem; }
+.hero-btns { display:flex;gap:1rem;flex-wrap:wrap; }
+.btn-primary {
+  padding:0.75rem 1.8rem;border-radius:50px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:800;font-size:0.95rem;font-family:'Nunito',sans-serif;
+  transition:all 0.3s;box-shadow:0 4px 20px var(--shadow);
+}
+.btn-primary:hover { transform:translateY(-3px) scale(1.03);box-shadow:0 8px 30px var(--shadow); }
+.btn-outline {
+  padding:0.75rem 1.8rem;border-radius:50px;cursor:pointer;
+  border:2px solid var(--accent);background:transparent;
+  color:var(--accent);font-weight:800;font-size:0.95rem;font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+}
+.btn-outline:hover { background:var(--accent);color:#fff;transform:translateY(-3px); }
+.hero-stats { display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap; }
+.stat-item { text-align:center; }
+.stat-num { font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent); }
+.stat-label { font-size:0.8rem;color:var(--text3);font-weight:600; }
+
+/* AVATAR */
+.hero-avatar-wrap { position:relative;display:flex;justify-content:center;align-items:center; }
+.avatar-ring { position:absolute;width:380px;height:380px;border-radius:50%;border:3px dashed var(--border);animation:spin 20s linear infinite; }
+.avatar-ring2 { position:absolute;width:320px;height:320px;border-radius:50%;border:2px dashed var(--accent2);opacity:0.3;animation:spin 15s linear infinite reverse; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.avatar-svg-wrap { position:relative;z-index:2;animation:float-avatar 4s ease-in-out infinite; }
+@keyframes float-avatar { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+.avatar-badge {
+  position:absolute;background:var(--card);border:2px solid var(--border);
+  border-radius:16px;padding:0.5rem 0.9rem;font-weight:700;font-size:0.8rem;
+  white-space:nowrap;box-shadow:0 4px 20px var(--shadow);
+  display:flex;align-items:center;gap:0.4rem;z-index:3;
+}
+.badge-dot { width:8px;height:8px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+.badge1 { top:5%;right:-5%;animation:badge-float1 3s ease-in-out infinite; }
+.badge2 { bottom:15%;right:-8%;animation:badge-float2 3.5s ease-in-out infinite; }
+.badge3 { bottom:5%;left:-5%;animation:badge-float1 4s ease-in-out infinite reverse; }
+@keyframes badge-float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes badge-float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+/* QUICK PREVIEW SECTIONS */
+.section { padding:5rem 2rem;position:relative; }
+.section-inner { max-width:1200px;margin:0 auto; }
+.section-tag { display:inline-flex;align-items:center;gap:0.4rem;background:var(--blob1);color:var(--accent);font-weight:800;font-size:0.78rem;padding:0.35rem 0.9rem;border-radius:50px;letter-spacing:0.5px;margin-bottom:1rem; }
+.section-title { font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;margin-bottom:0.5rem; }
+.section-sub { color:var(--text2);font-size:1rem;max-width:550px;line-height:1.6; }
+
+/* SKILL PILLS */
+.skill-cloud { display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:2rem; }
+.skill-pill {
+  padding:0.5rem 1.2rem;border-radius:50px;font-weight:700;font-size:0.85rem;
+  background:var(--card);border:2px solid var(--border);
+  transition:all 0.25s;cursor:default;
+}
+.skill-pill:hover { transform:translateY(-3px) scale(1.05);background:var(--accent);color:#fff;border-color:var(--accent); }
+.skill-pill.c-accent { background:var(--accent);color:#fff;border-color:var(--accent); }
+.skill-pill.c2 { border-color:var(--accent2);color:var(--accent2); }
+.skill-pill.c2:hover { background:var(--accent2);color:#fff; }
+.skill-pill.c3 { border-color:var(--accent3);color:var(--accent3); }
+.skill-pill.c3:hover { background:var(--accent3);color:#0a2820; }
+.skill-pill.c4 { border-color:var(--accent4);color:var(--accent5); }
+.skill-pill.c4:hover { background:var(--accent4);color:#0a2820; }
+
+/* PROJECT CARDS */
+.projects-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:2.5rem; }
+.project-card {
+  background:var(--card);border-radius:20px;padding:1.75rem;
+  border:1.5px solid var(--border);transition:all 0.3s;position:relative;overflow:hidden;
+}
+.project-card::before { content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+.project-card:hover { transform:translateY(-6px);box-shadow:0 20px 50px var(--shadow); }
+.project-icon { font-size:2.2rem;margin-bottom:1rem; }
+.project-title { font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.5rem; }
+.project-desc { font-size:0.9rem;color:var(--text2);line-height:1.6;margin-bottom:1rem; }
+.tech-tags { display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem; }
+.tech-tag { font-size:0.72rem;font-weight:700;padding:0.2rem 0.65rem;border-radius:50px;background:var(--bg3);color:var(--text2); }
+.project-links { display:flex;gap:0.75rem; }
+.project-link { font-size:0.82rem;font-weight:700;color:var(--accent);text-decoration:none;padding:0.35rem 0.85rem;border-radius:50px;border:1.5px solid var(--accent);transition:all 0.2s; }
+.project-link:hover { background:var(--accent);color:#fff; }
+
+/* ABOUT PAGE */
+.about-grid { display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:center; }
+.about-avatar-side { display:flex;flex-direction:column;align-items:center;gap:1.5rem; }
+.about-avatar-frame { position:relative;width:280px;height:280px; }
+.about-avatar-bg { position:absolute;inset:-12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0.2;animation:rotate-bg 8s linear infinite; }
+@keyframes rotate-bg { to{transform:rotate(360deg);} }
+.about-info-cards { display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%; }
+.info-card { background:var(--card);border-radius:16px;padding:1rem;border:1.5px solid var(--border);text-align:center; }
+.info-card .ico { font-size:1.5rem;margin-bottom:0.3rem; }
+.info-card .label { font-size:0.75rem;color:var(--text3);font-weight:700; }
+.info-card .val { font-size:0.9rem;font-weight:800;color:var(--accent); }
+.about-story { }
+.story-block { margin-bottom:2rem; }
+.story-block h3 { font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:0.75rem;color:var(--accent); }
+.story-block p { color:var(--text2);line-height:1.75;font-size:0.97rem; }
+.highlight-box { background:linear-gradient(135deg,var(--blob1),var(--blob3));border-radius:16px;padding:1.25rem 1.5rem;border-left:4px solid var(--accent);margin:1.5rem 0; }
+.highlight-box p { color:var(--text);font-weight:700;font-size:0.95rem;line-height:1.6; }
+
+/* SKILLS PAGE */
+.skills-cats { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem; }
+.skill-cat-card { background:var(--card);border-radius:20px;padding:1.75rem;border:1.5px solid var(--border); }
+.skill-cat-header { display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem; }
+.skill-cat-icon { width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem; }
+.skill-cat-title { font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem; }
+.skill-bar-item { margin-bottom:1rem; }
+.skill-bar-label { display:flex;justify-content:space-between;margin-bottom:0.3rem;font-size:0.85rem;font-weight:700; }
+.skill-bar-track { height:8px;background:var(--bg3);border-radius:50px;overflow:hidden; }
+.skill-bar-fill { height:100%;border-radius:50px;transition:width 1.2s cubic-bezier(0.34,1.56,0.64,1);width:0%; }
+.skill-bar-fill.c1 { background:linear-gradient(90deg,var(--accent),#a78bfa); }
+.skill-bar-fill.c2 { background:linear-gradient(90deg,var(--accent2),#fb7185); }
+.skill-bar-fill.c3 { background:linear-gradient(90deg,var(--accent3),#6ee7b7); }
+.skill-bar-fill.c4 { background:linear-gradient(90deg,var(--accent4),var(--accent5)); }
+
+/* EXPERIENCE PAGE */
+.timeline { position:relative;margin-top:3rem; }
+.timeline::before { content:'';position:absolute;left:32px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:2px; }
+.timeline-item { position:relative;padding-left:80px;margin-bottom:3rem; }
+.timeline-dot { position:absolute;left:22px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 3px var(--accent);z-index:2; }
+.timeline-dot.active { background:var(--accent2);box-shadow:0 0 0 3px var(--accent2);animation:pulse-dot 2s infinite; }
+@keyframes pulse-dot { 0%,100%{box-shadow:0 0 0 3px var(--accent2)} 50%{box-shadow:0 0 0 8px rgba(255,101,132,0.2)} }
+.timeline-card { background:var(--card);border-radius:20px;padding:1.75rem;border:1.5px solid var(--border);transition:all 0.3s; }
+.timeline-card:hover { transform:translateX(6px);box-shadow:0 10px 40px var(--shadow); }
+.timeline-date { font-size:0.78rem;font-weight:800;color:var(--accent);margin-bottom:0.3rem;text-transform:uppercase;letter-spacing:1px; }
+.timeline-role { font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:0.2rem; }
+.timeline-company { font-size:0.9rem;color:var(--text3);margin-bottom:1rem; }
+.timeline-list { list-style:none;display:flex;flex-direction:column;gap:0.5rem; }
+.timeline-list li { display:flex;gap:0.5rem;font-size:0.88rem;color:var(--text2);line-height:1.5; }
+.timeline-list li::before { content:'▹';color:var(--accent);flex-shrink:0;margin-top:1px; }
+
+/* CONTACT PAGE */
+.contact-grid { display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;margin-top:2.5rem; }
+.contact-info { }
+.contact-title { font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:0.75rem; }
+.contact-sub { color:var(--text2);line-height:1.7;margin-bottom:2rem; }
+.contact-items { display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem; }
+.contact-item { display:flex;align-items:center;gap:1rem; }
+.contact-item-icon { width:44px;height:44px;border-radius:12px;background:var(--blob1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0; }
+.contact-item-text { font-size:0.9rem;font-weight:700;color:var(--text); }
+.contact-item-sub { font-size:0.8rem;color:var(--text3); }
+.social-row { display:flex;gap:0.75rem;margin-top:1rem; }
+.social-btn { width:44px;height:44px;border-radius:12px;background:var(--card);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;transition:all 0.25s;text-decoration:none; }
+.social-btn:hover { transform:translateY(-4px) scale(1.1);background:var(--accent);border-color:var(--accent); }
+
+/* FORM */
+.contact-form { background:var(--card);border-radius:24px;padding:2rem;border:1.5px solid var(--border); }
+.form-group { margin-bottom:1.25rem; }
+.form-label { display:block;font-size:0.82rem;font-weight:800;margin-bottom:0.4rem;color:var(--text); }
+.form-input, .form-textarea {
+  width:100%;padding:0.8rem 1rem;border-radius:12px;
+  border:1.5px solid var(--border);background:var(--bg);
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:0.9rem;
+  transition:all 0.2s;outline:none;
+}
+.form-input:focus,.form-textarea:focus { border-color:var(--accent);box-shadow:0 0 0 3px var(--blob1); }
+.form-textarea { resize:vertical;min-height:120px; }
+.form-row { display:grid;grid-template-columns:1fr 1fr;gap:1rem; }
+.send-btn { width:100%;padding:0.9rem;border-radius:50px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:0.95rem;font-family:'Nunito',sans-serif;transition:all 0.3s;box-shadow:0 4px 20px var(--shadow); }
+.send-btn:hover { transform:translateY(-2px);box-shadow:0 8px 30px var(--shadow); }
+.send-btn:active { transform:scale(0.98); }
+
+/* FLOATING PARTICLES */
+.particles { position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden; }
+.particle { position:absolute;border-radius:50%;animation:particle-float linear infinite; }
+@keyframes particle-float { 0%{transform:translateY(100vh) rotate(0deg);opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateY(-100px) rotate(720deg);opacity:0} }
+
+/* FOOTER */
+footer { text-align:center;padding:2rem;color:var(--text3);font-size:0.85rem;border-top:1px solid var(--border);position:relative;z-index:1; }
+footer span { color:var(--accent);font-weight:800; }
+
+/* ANIMATIONS */
+.reveal { opacity:0;transform:translateY(30px);transition:opacity 0.6s,transform 0.6s; }
+.reveal.visible { opacity:1;transform:translateY(0); }
+.reveal-left { opacity:0;transform:translateX(-30px);transition:opacity 0.6s,transform 0.6s; }
+.reveal-left.visible { opacity:1;transform:translateX(0); }
+.reveal-right { opacity:0;transform:translateX(30px);transition:opacity 0.6s,transform 0.6s; }
+.reveal-right.visible { opacity:1;transform:translateX(0); }
+
+/* TYPING CURSOR */
+.typing-cursor { animation:blink 0.8s infinite; }
+@keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+
+/* Mobile nav */
+.mobile-menu { display:none;position:fixed;top:64px;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(16px);padding:1rem;flex-direction:column;gap:0.5rem;border-bottom:1px solid var(--border);z-index:999; }
+.mobile-menu.open { display:flex; }
+
+/* PAGE TRANSITIONS */
+@keyframes page-in { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.page.active { animation:page-in 0.4s ease; }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  .home-content { grid-template-columns:1fr;text-align:center; }
+  .hero-sub { max-width:100%; }
+  .hero-btns { justify-content:center; }
+  .hero-stats { justify-content:center; }
+  .hero-avatar-wrap { order:-1; }
+  .avatar-ring,.avatar-ring2 { width:280px;height:280px; }
+  .about-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .form-row { grid-template-columns:1fr; }
+  .timeline::before { left:20px; }
+  .timeline-item { padding-left:55px; }
+  .timeline-dot { left:11px; }
+}
+@media(max-width:480px){
+  .hero-text h1 { font-size:2rem; }
+  .section { padding:3rem 1rem; }
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator { position:fixed;top:64px;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:999;transition:width 0.1s;border-radius:0 2px 2px 0; }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<div class="scroll-indicator" id="scrollIndicator"></div>
+
+<!-- Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="navigateTo('home')">AT<span>.</span></div>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button>
+    <button class="nav-link" data-page="about" onclick="navigateTo('about')">About</button>
+    <button class="nav-link" data-page="skills" onclick="navigateTo('skills')">Skills</button>
+    <button class="nav-link" data-page="projects" onclick="navigateTo('projects')">Projects</button>
+    <button class="nav-link" data-page="experience" onclick="navigateTo('experience')">Experience</button>
+    <button class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact</button>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="nav-link" onclick="navigateTo('home');toggleMenu()">🏠 Home</button>
+  <button class="nav-link" onclick="navigateTo('about');toggleMenu()">👤 About</button>
+  <button class="nav-link" onclick="navigateTo('skills');toggleMenu()">⚡ Skills</button>
+  <button class="nav-link" onclick="navigateTo('projects');toggleMenu()">🚀 Projects</button>
+  <button class="nav-link" onclick="navigateTo('experience');toggleMenu()">💼 Experience</button>
+  <button class="nav-link" onclick="navigateTo('contact');toggleMenu()">📬 Contact</button>
+</div>
+
+<div id="app">
+
+<!-- ==================== HOME ==================== -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <div class="blob-wrap"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+    <div class="home-content">
+      <div class="hero-text reveal-left">
+        <div style="font-size:0.85rem;font-weight:800;color:var(--accent3);letter-spacing:2px;margin-bottom:0.5rem;">HELLO WORLD! <span class="wave">👋</span></div>
+        <h1>I'm <span class="gradient-text">Anurag<br>Trivedi</span></h1>
+        <div class="hero-role" id="typingText"><span class="typing-cursor">|</span></div>
+        <p class="hero-sub">Full Stack Developer crafting enterprise-grade ERP & PLM systems with .NET Core, C#, and Angular. 3+ years of turning complex business logic into elegant solutions.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="navigateTo('contact')">🚀 Hire Me</button>
+          <button class="btn-outline" onclick="downloadResume()">📄 Download CV</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-num" id="counter1">0</div><div class="stat-label">YEARS EXP</div></div>
+          <div class="stat-item"><div class="stat-num" id="counter2">0</div><div class="stat-label">PROJECTS</div></div>
+          <div class="stat-item"><div class="stat-num" id="counter3">0</div><div class="stat-label">TECH STACK</div></div>
+          <div class="stat-item"><div class="stat-num" id="counter4">0</div><div class="stat-label">BUGS FIXED 😄</div></div>
+        </div>
+      </div>
+      <div class="hero-avatar-wrap reveal-right">
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring2"></div>
+        <div class="avatar-svg-wrap">
+          <!-- Cartoon Developer Avatar SVG -->
+          <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Glow bg -->
+            <circle cx="150" cy="150" r="130" fill="url(#avatarGlow)"/>
+            <defs>
+              <radialGradient id="avatarGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#6c63ff" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#6c63ff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- Chair -->
+            <rect x="100" y="230" width="100" height="12" rx="6" fill="#6c63ff" opacity="0.5"/>
+            <rect x="144" y="242" width="12" height="30" rx="4" fill="#6c63ff" opacity="0.4"/>
+            <!-- Body / Hoodie -->
+            <rect x="105" y="185" width="90" height="60" rx="22" fill="#6c63ff"/>
+            <rect x="118" y="185" width="64" height="45" rx="14" fill="#5451d6"/>
+            <!-- Hoodie pocket -->
+            <rect x="130" y="215" width="40" height="20" rx="8" fill="#4a47c0"/>
+            <!-- Arms -->
+            <rect x="78" y="188" width="35" height="22" rx="11" fill="#6c63ff"/>
+            <rect x="187" y="188" width="35" height="22" rx="11" fill="#6c63ff"/>
+            <!-- Hands typing -->
+            <ellipse cx="88" cy="218" rx="14" ry="10" fill="#ffd6b0"/>
+            <ellipse cx="212" cy="218" rx="14" ry="10" fill="#ffd6b0"/>
+            <!-- Laptop -->
+            <rect x="72" y="220" width="156" height="8" rx="4" fill="#2d2d2d"/>
+            <rect x="80" y="205" width="140" height="20" rx="6" fill="#1a1a2e"/>
+            <rect x="84" y="208" width="132" height="14" rx="4" fill="#0d1117"/>
+            <!-- Code on screen -->
+            <rect x="88" y="210" width="30" height="3" rx="1.5" fill="#6c63ff"/>
+            <rect x="124" y="210" width="20" height="3" rx="1.5" fill="#ff6584"/>
+            <rect x="150" y="210" width="25" height="3" rx="1.5" fill="#43d9ad"/>
+            <rect x="88" y="215" width="20" height="2" rx="1" fill="#ffd166"/>
+            <rect x="114" y="215" width="35" height="2" rx="1" fill="#a78bfa"/>
+            <!-- Neck -->
+            <rect x="136" y="162" width="28" height="28" rx="10" fill="#ffd6b0"/>
+            <!-- Head -->
+            <ellipse cx="150" cy="140" rx="48" ry="50" fill="#ffd6b0"/>
+            <!-- Hair -->
+            <ellipse cx="150" cy="98" rx="48" ry="22" fill="#2d2d2d"/>
+            <rect x="102" y="98" width="12" height="28" rx="6" fill="#2d2d2d"/>
+            <rect x="186" y="98" width="12" height="20" rx="6" fill="#2d2d2d"/>
+            <!-- Ears -->
+            <ellipse cx="102" cy="138" rx="9" ry="12" fill="#ffc89a"/>
+            <ellipse cx="198" cy="138" rx="9" ry="12" fill="#ffc89a"/>
+            <!-- Eyes -->
+            <ellipse cx="132" cy="135" rx="12" ry="13" fill="white"/>
+            <ellipse cx="168" cy="135" rx="12" ry="13" fill="white"/>
+            <circle cx="134" cy="136" r="7" fill="#2d2d2d" id="eyeL"/>
+            <circle cx="170" cy="136" r="7" fill="#2d2d2d" id="eyeR"/>
+            <circle cx="136" cy="134" r="2.5" fill="white"/>
+            <circle cx="172" cy="134" r="2.5" fill="white"/>
+            <!-- Eyebrows -->
+            <path d="M120 122 Q132 116 144 120" stroke="#2d2d2d" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M156 120 Q168 116 180 122" stroke="#2d2d2d" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Smile -->
+            <path d="M134 154 Q150 166 166 154" stroke="#c97b63" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Glasses -->
+            <rect x="118" y="127" width="30" height="20" rx="8" fill="none" stroke="#2d2d2d" stroke-width="2.5"/>
+            <rect x="152" y="127" width="30" height="20" rx="8" fill="none" stroke="#2d2d2d" stroke-width="2.5"/>
+            <line x1="148" y1="137" x2="152" y2="137" stroke="#2d2d2d" stroke-width="2"/>
+            <line x1="102" y1="134" x2="118" y2="134" stroke="#2d2d2d" stroke-width="2"/>
+            <line x1="182" y1="134" x2="198" y2="134" stroke="#2d2d2d" stroke-width="2"/>
+            <!-- Blush -->
+            <ellipse cx="118" cy="152" rx="10" ry="7" fill="#ff9999" opacity="0.3"/>
+            <ellipse cx="182" cy="152" rx="10" ry="7" fill="#ff9999" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="avatar-badge badge1"><div class="badge-dot"></div>Available for work</div>
+        <div class="avatar-badge badge2">💻 .NET Core</div>
+        <div class="avatar-badge badge3">⭐ 3+ Years Exp</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Skills Preview -->
+  <div class="section" style="background:var(--bg2);">
+    <div class="blob-wrap"><div class="blob b2"></div></div>
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-tag">⚡ TECH STACK</div>
+        <h2 class="section-title">My Superpowers</h2>
+        <p class="section-sub" style="margin:0 auto;">Technologies I use to bring ideas to life.</p>
+      </div>
+      <div class="skill-cloud reveal" style="justify-content:center;margin-top:2rem;">
+        <span class="skill-pill c-accent">C#</span>
+        <span class="skill-pill">.NET Core</span>
+        <span class="skill-pill c2">Angular</span>
+        <span class="skill-pill">ASP.NET</span>
+        <span class="skill-pill c3">SQL Server</span>
+        <span class="skill-pill">Entity Framework</span>
+        <span class="skill-pill c4">JavaScript</span>
+        <span class="skill-pill c2">Web API</span>
+        <span class="skill-pill">ADO.NET</span>
+        <span class="skill-pill c3">Git</span>
+        <span class="skill-pill">AWS</span>
+        <span class="skill-pill c4">Azure</span>
+        <span class="skill-pill">Postman</span>
+        <span class="skill-pill c2">HTML/CSS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Projects Preview -->
+  <div class="section">
+    <div class="blob-wrap"><div class="blob b3"></div></div>
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag">🚀 FEATURED WORK</div>
+        <h2 class="section-title">Projects Spotlight</h2>
+      </div>
+      <div class="projects-grid" style="margin-top:2rem;">
+        <div class="project-card reveal">
+          <div class="project-icon">🏭</div>
+          <div class="project-title">PLM System</div>
+          <div class="project-desc">Product Lifecycle Management system for global fashion brands — managing styles, tech packs, BOMs, and sample workflows.</div>
+          <div class="tech-tags"><span class="tech-tag">ASP.NET</span><span class="tech-tag">C#</span><span class="tech-tag">SQL Server</span><span class="tech-tag">JavaScript</span></div>
+          <div class="project-links"><a href="#" class="project-link" onclick="navigateTo('projects')">View Details →</a></div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">📦</div>
+          <div class="project-title">ERP System</div>
+          <div class="project-desc">Enterprise Resource Planning modules for Inventory & Production management at scale with real-time tracking.</div>
+          <div class="tech-tags"><span class="tech-tag">.NET Core</span><span class="tech-tag">Angular</span><span class="tech-tag">AWS</span><span class="tech-tag">Web API</span></div>
+          <div class="project-links"><a href="#" class="project-link" onclick="navigateTo('projects')">View Details →</a></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="btn-primary reveal" onclick="navigateTo('projects')">View All Projects →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Made with ❤️ by <span>Anurag Trivedi</span> · Full Stack Developer · Gurugram, India</footer>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<div class="page" id="page-about">
+  <div class="section" style="padding-top:3rem;">
+    <div class="blob-wrap"><div class="blob b1"></div><div class="blob b2"></div></div>
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag">👤 ABOUT ME</div>
+        <h2 class="section-title">The Story Behind the Code</h2>
+      </div>
+      <div class="about-grid" style="margin-top:3rem;">
+        <div class="about-avatar-side reveal-left">
+          <div class="about-avatar-frame">
+            <div class="about-avatar-bg"></div>
+            <svg width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="140" cy="140" r="130" fill="url(#aboutGlow)"/>
+              <defs>
+                <radialGradient id="aboutGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#43d9ad" stop-opacity="0.15"/>
+                  <stop offset="100%" stop-color="#43d9ad" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Body -->
+              <rect x="90" y="175" width="100" height="65" rx="22" fill="#6c63ff"/>
+              <rect x="105" y="175" width="70" height="45" rx="14" fill="#5451d6"/>
+              <!-- Neck -->
+              <rect x="124" y="155" width="32" height="26" rx="10" fill="#ffd6b0"/>
+              <!-- Head -->
+              <ellipse cx="140" cy="130" rx="50" ry="52" fill="#ffd6b0"/>
+              <!-- Hair - wavy -->
+              <ellipse cx="140" cy="85" rx="50" ry="24" fill="#1a1a2e"/>
+              <path d="M90 90 Q95 70 110 75 Q120 68 130 72 Q140 65 150 72 Q160 68 170 75 Q185 70 190 90" fill="#1a1a2e"/>
+              <!-- Ears -->
+              <ellipse cx="90" cy="130" rx="10" ry="13" fill="#ffc89a"/>
+              <ellipse cx="190" cy="130" rx="10" ry="13" fill="#ffc89a"/>
+              <!-- Eyes happy -->
+              <path d="M120 125 Q128 118 136 125" stroke="#2d2d2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M144 125 Q152 118 160 125" stroke="#2d2d2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Smile big -->
+              <path d="M122 148 Q140 165 158 148" stroke="#c97b63" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <!-- Blush -->
+              <ellipse cx="110" cy="148" rx="11" ry="7" fill="#ff9999" opacity="0.35"/>
+              <ellipse cx="170" cy="148" rx="11" ry="7" fill="#ff9999" opacity="0.35"/>
+              <!-- Book in hand -->
+              <rect x="55" y="200" width="38" height="28" rx="4" fill="#ffd166"/>
+              <rect x="57" y="202" width="34" height="24" rx="3" fill="#fff" opacity="0.9"/>
+              <line x1="74" y1="202" x2="74" y2="226" stroke="#ffd166" stroke-width="2"/>
+              <rect x="60" y="206" width="10" height="2" rx="1" fill="#888"/>
+              <rect x="60" y="210" width="12" height="2" rx="1" fill="#888"/>
+              <rect x="60" y="214" width="8" height="2" rx="1" fill="#888"/>
+              <!-- Location pin -->
+              <circle cx="210" cy="195" r="12" fill="#ff6584"/>
+              <circle cx="210" cy="193" r="5" fill="white"/>
+              <path d="M210 198 L210 210" stroke="#ff6584" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="about-info-cards reveal">
+            <div class="info-card"><div class="ico">📍</div><div class="label">LOCATION</div><div class="val">Gurgaon, India</div></div>
+            <div class="info-card"><div class="ico">🎓</div><div class="label">EDUCATION</div><div class="val">B.Tech CS</div></div>
+            <div class="info-card"><div class="ico">💼</div><div class="label">EXPERIENCE</div><div class="val">3+ Years</div></div>
+            <div class="info-card"><div class="ico">✉️</div><div class="label">EMAIL</div><div class="val" style="font-size:0.75rem;">anurag.trivedi321@gmail.com</div></div>
+          </div>
+        </div>
+        <div class="about-story reveal-right">
+          <div class="story-block">
+            <h3>🌱 Where It All Started</h3>
+            <p>I'm Anurag Trivedi, a passionate Full Stack Developer from Gurgaon, India. My journey into software began at Apex Institute of Technology (2016-2020) where I pursued B.Tech in Computer Science and fell in love with the art of building things that work.</p>
+          </div>
+          <div class="highlight-box">
+            <p>💡 "I believe great software isn't just functional — it's elegant, performant, and solves real human problems."</p>
+          </div>
+          <div class="story-block">
+            <h3>🚀 Professional Journey</h3>
+            <p>Since September 2021, I've been crafting enterprise-level solutions at <strong>World Fashion Exchange Pvt. Ltd.</strong> in Gurugram. My work spans two major product lines — a comprehensive PLM (Product Lifecycle Management) system and a full-scale ERP platform powering inventory and production workflows for global fashion brands.</p>
+          </div>
+          <div class="story-block">
+            <h3>🎯 What I Bring to the Table</h3>
+            <p>I specialize in the .NET ecosystem — building robust REST APIs, optimizing SQL queries for large datasets, and creating smooth front-end experiences. I've worn many hats: bug slayer, performance optimizer, mentor to junior devs, and the go-to person for production emergencies.</p>
+          </div>
+          <div class="story-block">
+            <h3>🌟 Beyond the Code</h3>
+            <p>When I'm not writing code, I'm reading about architecture patterns, exploring cloud technologies, and thinking about how to make the next feature 10× better. I'm a firm believer in clean code, collaborative teams, and continuous learning.</p>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+            <button class="btn-primary" onclick="navigateTo('skills')">My Skills →</button>
+            <button class="btn-outline" onclick="navigateTo('experience')">My Journey →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>Made with ❤️ by <span>Anurag Trivedi</span> · Full Stack Developer · Gurugram, India</footer>
+</div>
+
+<!-- ==================== SKILLS ==================== -->
+<div class="page" id="page-skills">
+  <div class="section" style="padding-top:3rem;">
+    <div class="blob-wrap"><div class="blob b1"></div><div class="blob b3"></div></div>
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-tag">⚡ SKILLS</div>
+        <h2 class="section-title">My Technical Arsenal</h2>
+        <p class="section-sub" style="margin:0 auto;">A showcase of the tools and technologies I've mastered through building real-world enterprise applications.</p>
+      </div>
+      <div class="skills-cats" id="skillsGrid">
+        <!-- Programming Languages -->
+        <div class="skill-cat-card reveal">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon" style="background:rgba(108,99,255,0.15);">💻</div>
+            <div class="skill-cat-title">Languages</div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>C#</span><span>92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c1" data-width="92"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>SQL</span><span>88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c1" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>JavaScript</span><span>80%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c1" data-width="80"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>HTML / CSS</span><span>82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c1" data-width="82"></div></div>
+          </div>
+        </div>
+        <!-- Frameworks -->
+        <div class="skill-cat-card reveal">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon" style="background:rgba(255,101,132,0.15);">🏗️</div>
+            <div class="skill-cat-title">Frameworks</div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>.NET Core</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c2" data-width="90"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>ASP.NET</span><span>88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c2" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Angular</span><span>75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c2" data-width="75"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Entity Framework</span><span>82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c2" data-width="82"></div></div>
+          </div>
+        </div>
+        <!-- Database -->
+        <div class="skill-cat-card reveal">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon" style="background:rgba(67,217,173,0.15);">🗄️</div>
+            <div class="skill-cat-title">Database</div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>SQL Server</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c3" data-width="90"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Stored Procedures</span><span>88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c3" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Query Optimization</span><span>85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c3" data-width="85"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>ADO.NET</span><span>83%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c3" data-width="83"></div></div>
+          </div>
+        </div>
+        <!-- Tools & Cloud -->
+        <div class="skill-cat-card reveal">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon" style="background:rgba(255,209,102,0.2);">🛠️</div>
+            <div class="skill-cat-title">Tools & Cloud</div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Git / GitHub</span><span>88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c4" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>AWS</span><span>72%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c4" data-width="72"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Azure</span><span>70%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c4" data-width="70"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Postman / REST APIs</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill c4" data-width="90"></div></div>
+          </div>
+        </div>
+        <!-- Concepts -->
+        <div class="skill-cat-card reveal" style="grid-column:span 2;">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon" style="background:rgba(108,99,255,0.15);">🧠</div>
+            <div class="skill-cat-title">Core Concepts & Soft Skills</div>
+          </div>
+          <div class="skill-cloud" style="margin-top:0.5rem;">
+            <span class="skill-pill c-accent">OOP Principles</span>
+            <span class="skill-pill">REST API Design</span>
+            <span class="skill-pill c2">CI/CD Pipelines</span>
+            <span class="skill-pill">Performance Optimization</span>
+            <span class="skill-pill c3">Agile / Scrum</span>
+            <span class="skill-pill">Bug Analysis</span>
+            <span class="skill-pill c4">Cross-Team Collaboration</span>
+            <span class="skill-pill">UAT Support</span>
+            <span class="skill-pill c2">Mentoring</span>
+            <span class="skill-pill">Technical Support</span>
+            <span class="skill-pill c3">Version Control</span>
+            <span class="skill-pill">ERP Systems</span>
+            <span class="skill-pill c-accent">PLM Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>Made with ❤️ by <span>Anurag Trivedi</span> · Full Stack Developer · Gurugram, India</footer>
+</div>
+
+<!-- ==================== PROJECTS ==================== -->
+<div class="page" id="page-projects">
+  <div class="section" style="padding-top:3rem;">
+    <div class="blob-wrap"><div class="blob b2"></div><div class="blob b3"></div></div>
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-tag">🚀 PROJECTS</div>
+        <h2 class="section-title">Things I've Built</h2>
+        <p class="section-sub" style="margin:0 auto;">Enterprise-scale systems powering real fashion businesses worldwide.</p>
+      </div>
+      <div class="projects-grid" style="margin-top:3rem;">
+        <!-- Project 1 -->
+        <div class="project-card reveal">
+          <div class="project-icon">👗</div>
+          <div class="project-title">PLM — Product Development & Tech Pack</div>
+          <div class="project-desc">Built and maintained modules for managing product styles, tech packs, and Bills of Materials (BOMs) for global fashion brands. Implemented reusable UI components and robust backend logic for complex tech pack workflows. Enhanced stored procedures to support intricate product data relationships.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">ASP.NET</span><span class="tech-tag">C#</span><span class="tech-tag">SQL Server</span>
+            <span class="tech-tag">JavaScript</span><span class="tech-tag">Web API</span><span class="tech-tag">Postman</span><span class="tech-tag">Git</span>
+          </div>
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:0.8rem;font-weight:800;color:var(--accent3);margin-bottom:0.5rem;">KEY HIGHLIGHTS</div>
+            <ul style="list-style:none;font-size:0.85rem;color:var(--text2);display:flex;flex-direction:column;gap:0.3rem;">
+              <li>▹ Reusable UI components for product workflows</li>
+              <li>▹ Complex BOM & tech pack relationship management</li>
+              <li>▹ Collaborated with BAs and UI teams</li>
+            </ul>
+          </div>
+          <div class="project-links"><a href="#" class="project-link">📂 Case Study</a></div>
+        </div>
+        <!-- Project 2 -->
+        <div class="project-card reveal">
+          <div class="project-icon">✅</div>
+          <div class="project-title">PLM — Sample Request & Approval Workflow</div>
+          <div class="project-desc">Automated the entire sample request and approval lifecycle using backend services and database triggers. Performed end-to-end API testing for request flows and participated in UAT cycles, ensuring stakeholder satisfaction.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">ASP.NET</span><span class="tech-tag">C#</span><span class="tech-tag">SQL Server</span>
+            <span class="tech-tag">Git</span><span class="tech-tag">Postman</span>
+          </div>
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:0.8rem;font-weight:800;color:var(--accent3);margin-bottom:0.5rem;">KEY HIGHLIGHTS</div>
+            <ul style="list-style:none;font-size:0.85rem;color:var(--text2);display:flex;flex-direction:column;gap:0.3rem;">
+              <li>▹ Full lifecycle automation via triggers</li>
+              <li>▹ Module load time improved via DB tuning</li>
+              <li>▹ End-to-end API testing & validation</li>
+            </ul>
+          </div>
+          <div class="project-links"><a href="#" class="project-link">📂 Case Study</a></div>
+        </div>
+        <!-- Project 3 -->
+        <div class="project-card reveal">
+          <div class="project-icon">📦</div>
+          <div class="project-title">ERP — Inventory Management System</div>
+          <div class="project-desc">Developed scalable REST APIs for inventory CRUD operations and complex workflow logic. Optimized SQL stored procedures for fast data retrieval over large datasets, ensuring system uptime with continuous bug fixes and enhancements.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">.NET Core</span><span class="tech-tag">C#</span><span class="tech-tag">SQL Server</span>
+            <span class="tech-tag">Web API</span><span class="tech-tag">Postman</span><span class="tech-tag">Git</span><span class="tech-tag">AWS</span>
+          </div>
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:0.8rem;font-weight:800;color:var(--accent3);margin-bottom:0.5rem;">KEY HIGHLIGHTS</div>
+            <ul style="list-style:none;font-size:0.85rem;color:var(--text2);display:flex;flex-direction:column;gap:0.3rem;">
+              <li>▹ REST APIs for inventory CRUD operations</li>
+              <li>▹ Fast retrieval on large-scale datasets</li>
+              <li>▹ High system uptime via proactive fixes</li>
+            </ul>
+          </div>
+          <div class="project-links"><a href="#" class="project-link">📂 Case Study</a></div>
+        </div>
+        <!-- Project 4 -->
+        <div class="project-card reveal">
+          <div class="project-icon">🏭</div>
+          <div class="project-title">ERP — Production Order & Workflow</div>
+          <div class="project-desc">Automated production order logic using backend services and database triggers. Led performance tuning efforts and resolved real-time production issues, working closely with QA teams during UAT and deployment cycles.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">.NET Core</span><span class="tech-tag">C#</span><span class="tech-tag">Angular</span>
+            <span class="tech-tag">SQL Server</span><span class="tech-tag">Git</span><span class="tech-tag">AWS</span>
+          </div>
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:0.8rem;font-weight:800;color:var(--accent3);margin-bottom:0.5rem;">KEY HIGHLIGHTS</div>
+            <ul style="list-style:none;font-size:0.85rem;color:var(--text2);display:flex;flex-direction:column;gap:0.3rem;">
+              <li>▹ Automated production order automation</li>
+              <li>▹ Real-time production issue resolution</li>
+              <li>▹ Led UAT & deployment processes</li>
+            </ul>
+          </div>
+          <div class="project-links"><a href="#" class="project-link">📂 Case Study</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>Made with ❤️ by <span>Anurag Trivedi</span> · Full Stack Developer · Gurugram, India</footer>
+</div>
+
+<!-- ==================== EXPERIENCE ==================== -->
+<div class="page" id="page-experience">
+  <div class="section" style="padding-top:3rem;">
+    <div class="blob-wrap"><div class="blob b1"></div><div class="blob b2"></div></div>
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-tag">💼 EXPERIENCE</div>
+        <h2 class="section-title">My Professional Journey</h2>
+        <p class="section-sub" style="margin:0 auto;">From curious graduate to enterprise software engineer — here's the adventure so far.</p>
+      </div>
+      <div class="timeline">
+        <!-- Current Role -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot active"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">🟢 Sep 2023 – Present</div>
+            <div class="timeline-role">Full Stack Developer</div>
+            <div class="timeline-company">World Fashion Exchange Pvt. Ltd., Gurugram</div>
+            <div style="margin-bottom:1rem;">
+              <span class="tech-tag" style="margin-right:4px;">.NET Core</span>
+              <span class="tech-tag" style="margin-right:4px;">C#</span>
+              <span class="tech-tag" style="margin-right:4px;">Angular</span>
+              <span class="tech-tag" style="margin-right:4px;">SQL Server</span>
+              <span class="tech-tag" style="margin-right:4px;">AWS</span>
+              <span class="tech-tag">Web API</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Developed and maintained enterprise-level ERP modules for Inventory & Production management</li>
+              <li>Created .NET Core pages for stock movement, production orders, and process workflows</li>
+              <li>Resolved critical bugs and performance issues ensuring smooth user experience</li>
+              <li>Provided real-time technical support to customers and cross-functional teams</li>
+              <li>Optimized SQL queries and stored procedures for complex business logic</li>
+              <li>Used Git for version control and AWS for cloud deployments</li>
+              <li>Tested and validated APIs using Postman</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Previous Role -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">Sep 2021 – Sep 2023</div>
+            <div class="timeline-role">Software Engineer</div>
+            <div class="timeline-company">World Fashion Exchange Pvt. Ltd., Gurugram</div>
+            <div style="margin-bottom:1rem;">
+              <span class="tech-tag" style="margin-right:4px;">C#</span>
+              <span class="tech-tag" style="margin-right:4px;">ASP.NET</span>
+              <span class="tech-tag" style="margin-right:4px;">SQL Server</span>
+              <span class="tech-tag" style="margin-right:4px;">JavaScript</span>
+              <span class="tech-tag" style="margin-right:4px;">Azure</span>
+              <span class="tech-tag">Web API</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Developed and enhanced PLM modules including tech pack creation, sample management, and BOM tracking</li>
+              <li>Built interactive ASP.NET pages and reusable components for product workflows</li>
+              <li>Fixed critical bugs and improved UI/UX performance for smoother user experience</li>
+              <li>Collaborated with QA, support, and product teams to ensure on-time delivery</li>
+              <li>Optimized SQL queries, functions, and stored procedures for data-heavy operations</li>
+              <li>Tested REST APIs and ensured integration quality using Postman</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Education -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="background:var(--accent4);box-shadow:0 0 0 3px var(--accent4);"></div>
+          <div class="timeline-card">
+            <div class="timeline-date">🎓 2016 – 2020</div>
+            <div class="timeline-role">B.Tech in Computer Science</div>
+            <div class="timeline-company">Apex Institute of Technology</div>
+            <ul class="timeline-list">
+              <li>Built strong foundations in data structures, algorithms, and software engineering principles</li>
+              <li>Developed passion for backend systems and database management</li>
+              <li>Graduated with comprehensive understanding of full-stack development concepts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leadership Section -->
+      <div style="margin-top:4rem;" class="reveal">
+        <div class="section-tag">🌟 LEADERSHIP</div>
+        <h3 class="section-title" style="font-size:1.8rem;margin-top:0.5rem;">Beyond the Code</h3>
+        <div class="projects-grid" style="margin-top:2rem;">
+          <div class="project-card">
+            <div class="project-icon">🔥</div>
+            <div class="project-title">Production Hero</div>
+            <div class="project-desc">Took ownership of critical bug fixes and production incidents, ensuring minimal downtime and business continuity for enterprise clients.</div>
+          </div>
+          <div class="project-card">
+            <div class="project-icon">🤝</div>
+            <div class="project-title">Client Champion</div>
+            <div class="project-desc">Acted as the primary point of contact for client-side technical support and queries, building trust through clear communication and fast resolution.</div>
+          </div>
+          <div class="project-card">
+            <div class="project-icon">📚</div>
+            <div class="project-title">Team Mentor</div>
+            <div class="project-desc">Mentored junior team members on best practices, code quality, and project workflows, helping them grow into confident contributors.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>Made with ❤️ by <span>Anurag Trivedi</span> · Full Stack Developer · Gurugram, India</footer>
+</div>
+
+<!-- ==================== CONTACT ==================== -->
+<div class="page" id="page-contact">
+  <div class="section" style="padding-top:3rem;">
+    <div class="blob-wrap"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-tag">📬 CONTACT</div>
+        <h2 class="section-title">Let's Build Something Amazing</h2>
+        <p class="section-sub" style="margin:0 auto;">Open to exciting opportunities, collaborations, and interesting conversations. Drop me a message!</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal-left">
+          <div style="margin-bottom:2rem;">
+            <!-- Rocket illustration -->
+            <svg width="200" height="180" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="rocketGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#6c63ff" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#6c63ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="90" r="80" fill="url(#rocketGlow)"/>
+              <!-- Stars -->
+              <circle cx="30" cy="20" r="2.5" fill="#ffd166" opacity="0.8"/>
+              <circle cx="170" cy="40" r="2" fill="#ffd166" opacity="0.6"/>
+              <circle cx="50" cy="70" r="1.5" fill="#a78bfa" opacity="0.7"/>
+              <circle cx="160" cy="80" r="2" fill="#a78bfa" opacity="0.5"/>
+              <circle cx="20" cy="120" r="1.5" fill="#43d9ad" opacity="0.6"/>
+              <circle cx="180" cy="130" r="2" fill="#ff6584" opacity="0.5"/>
+              <!-- Rocket body -->
+              <path d="M100 20 C80 40 70 75 70 95 L130 95 C130 75 120 40 100 20Z" fill="#6c63ff"/>
+              <path d="M100 20 C90 40 85 75 85 95 L100 95 L100 20Z" fill="#5451d6"/>
+              <!-- Window -->
+              <circle cx="100" cy="65" r="14" fill="white" opacity="0.9"/>
+              <circle cx="100" cy="65" r="10" fill="#a5f3fc"/>
+              <circle cx="97" cy="62" r="3" fill="white" opacity="0.7"/>
+              <!-- Wings left -->
+              <path d="M70 95 L48 120 L70 115 Z" fill="#ff6584"/>
+              <!-- Wings right -->
+              <path d="M130 95 L152 120 L130 115 Z" fill="#ff6584"/>
+              <!-- Flame -->
+              <ellipse cx="100" cy="102" rx="12" ry="8" fill="#ffd166"/>
+              <ellipse cx="100" cy="108" rx="9" ry="16" fill="#ff6584" opacity="0.8"/>
+              <ellipse cx="100" cy="115" rx="6" ry="12" fill="#ff9900" opacity="0.6"/>
+              <ellipse cx="100" cy="120" rx="4" ry="10" fill="#ffd166" opacity="0.5"/>
+              <!-- Exhaust particles -->
+              <circle cx="90" cy="130" r="3" fill="#ffd166" opacity="0.4"/>
+              <circle cx="110" cy="135" r="2.5" fill="#ff6584" opacity="0.35"/>
+              <circle cx="95" cy="145" r="2" fill="#ffd166" opacity="0.3"/>
+              <circle cx="105" cy="150" r="2" fill="#ff9900" opacity="0.25"/>
+            </svg>
+          </div>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div><div class="contact-item-text">Gurgaon, Sector 10</div><div class="contact-item-sub">Haryana, India</div></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div><div class="contact-item-text">+91 7017680072</div><div class="contact-item-sub">Available Mon-Fri</div></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div><div class="contact-item-text">anurag.trivedi321@gmail.com</div><div class="contact-item-sub">Usually responds within 24hrs</div></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🟢</div>
+              <div><div class="contact-item-text">Open to Opportunities</div><div class="contact-item-sub">Full-time / Freelance / Remote</div></div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.85rem;font-weight:800;color:var(--text3);margin-bottom:0.75rem;">FIND ME ON</div>
+            <div class="social-row">
+              <a href="mailto:anurag.trivedi321@gmail.com" class="social-btn" title="Email">📧</a>
+              <a href="https://linkedin.com" class="social-btn" title="LinkedIn">💼</a>
+              <a href="https://github.com" class="social-btn" title="GitHub">🐙</a>
+              <a href="tel:+917017680072" class="social-btn" title="Phone">📱</a>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="contact-form">
+            <h3 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:1.5rem;">Send a Message 🚀</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">YOUR NAME</label>
+                <input type="text" class="form-input" placeholder="John Doe" id="formName">
+              </div>
+              <div class="form-group">
+                <label class="form-label">YOUR EMAIL</label>
+                <input type="email" class="form-input" placeholder="john@example.com" id="formEmail">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">SUBJECT</label>
+              <input type="text" class="form-input" placeholder="Let's work together!" id="formSubject">
+            </div>
+            <div class="form-group">
+              <label class="form-label">MESSAGE</label>
+              <textarea class="form-textarea" placeholder="Tell me about your project or opportunity..." id="formMessage"></textarea>
+            </div>
+            <button class="send-btn" onclick="sendMessage()">Send Message 🚀</button>
+            <div id="formSuccess" style="display:none;margin-top:1rem;padding:0.75rem;border-radius:12px;background:rgba(67,217,173,0.15);border:1.5px solid var(--accent3);color:var(--accent3);font-weight:700;text-align:center;">
+              ✅ Message sent! I'll get back to you soon.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>Made with ❤️ by <span>Anurag Trivedi</span> · Full Stack Developer · Gurugram, India</footer>
+</div>
+
+</div><!-- end #app -->
+
+<script>
+// Theme
+let isDark = false;
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.onclick = () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+  themeBtn.textContent = isDark ? '☀️' : '🌙';
+};
+
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animCursor() {
+  tx += (mx - tx) * 0.15;
+  ty += (my - ty) *.15;
+  trail.style.left = tx + 'px';
+  trail.style.top = ty + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('button,a,.nav-link,.skill-pill,.project-card,.timeline-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; trail.style.transform = 'translate(-50%,-50%) scale(1.5)'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; trail.style.transform = 'translate(-50%,-50%) scale(1)'; });
+});
+
+// Particles
+function createParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#6c63ff','#ff6584','#43d9ad','#ffd166','#a78bfa'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 4;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};opacity:${Math.random()*0.4+0.1};animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// Scroll indicator
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrollTop = doc.scrollTop || document.body.scrollTop;
+  const scrollHeight = doc.scrollHeight - doc.clientHeight;
+  const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  document.getElementById('scrollIndicator').style.width = pct + '%';
+});
+
+// Navigation
+let currentPage = 'home';
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
+  currentPage = page;
+  window.scrollTo(0, 0);
+  setTimeout(() => {
+    initReveal();
+    if (page === 'skills') animateSkillBars();
+    if (page === 'home') { startTyping(); startCounters(); }
+  }, 100);
+}
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Typing effect
+const roles = ['Full Stack Developer', '.NET Core Expert', 'C# Enthusiast', 'API Architect', 'SQL Optimizer', 'ERP System Builder'];
+let ri = 0, ci = 0, deleting = false;
+function startTyping() {
+  const el = document.getElementById('typingText');
+  if (!el) return;
+  function type() {
+    if (!document.getElementById('typingText')) return;
+    const current = roles[ri];
+    if (!deleting) {
+      el.innerHTML = current.substring(0, ci + 1) + '<span class="typing-cursor">|</span>';
+      ci++;
+      if (ci === current.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.innerHTML = current.substring(0, ci - 1) + '<span class="typing-cursor">|</span>';
+      ci--;
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(type, deleting ? 60 : 100);
+  }
+  type();
+}
+
+// Counters
+function startCounters() {
+  function animCount(id, target, suffix = '') {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let val = 0;
+    const step = target / 50;
+    const t = setInterval(() => {
+      val = Math.min(val + step, target);
+      el.textContent = Math.round(val) + suffix;
+      if (val >= target) clearInterval(t);
+    }, 30);
+  }
+  animCount('counter1', 3, '+');
+  animCount('counter2', 4, '+');
+  animCount('counter3', 14, '+');
+  animCount('counter4', 500, '+');
+}
+
+// Skill bars animation
+function animateSkillBars() {
+  setTimeout(() => {
+    document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.width + '%';
+    });
+  }, 200);
+}
+
+// Reveal on scroll
+function initReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => {
+    el.classList.remove('visible');
+    obs.observe(el);
+  });
+}
+
+// Form
+function sendMessage() {
+  const name = document.getElementById('formName').value;
+  const email = document.getElementById('formEmail').value;
+  if (!name || !email) { alert('Please fill in your name and email!'); return; }
+  document.getElementById('formSuccess').style.display = 'block';
+  setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 4000);
+  document.getElementById('formName').value = '';
+  document.getElementById('formEmail').value = '';
+  document.getElementById('formSubject').value = '';
+  document.getElementById('formMessage').value = '';
+}
+
+// Download resume placeholder
+function downloadResume() {
+  alert('Resume download will be available once you link your actual PDF file!');
+}
+
+// Eye follow cursor on home
+document.addEventListener('mousemove', e => {
+  const eyeL = document.getElementById('eyeL');
+  const eyeR = document.getElementById('eyeR');
+  if (!eyeL || !eyeR) return;
+  const dx = (e.clientX - window.innerWidth / 2) * 0.01;
+  const dy = (e.clientY - window.innerHeight / 2) * 0.01;
+  eyeL.setAttribute('cx', String(134 + dx));
+  eyeL.setAttribute('cy', String(136 + dy));
+  eyeR.setAttribute('cx', String(170 + dx));
+  eyeR.setAttribute('cy', String(136 + dy));
+});
+
+// Init
+window.addEventListener('load', () => {
+  startTyping();
+  startCounters();
+  initReveal();
+  setTimeout(initReveal, 500);
+});
+</script>
+</body>
+</html>
